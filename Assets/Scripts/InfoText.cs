@@ -28,6 +28,14 @@ public class InfoText : MonoBehaviour
       
     }
 
+    private PermanentBonuses bonusContainer;
+
+    [Inject]
+    private void Construct(PermanentBonuses container)
+    {
+        bonusContainer = container;
+    }
+
     public void updateText()
     {
         switch (type)
@@ -36,7 +44,13 @@ public class InfoText : MonoBehaviour
                 text.text = hero.wallet.amount.ToString();
                 break;
             case "income":
-                text.text = building.income.ToString(); 
+                int incomeMultiplyer = 1;
+                if (bonusContainer.bonuses.ContainsKey("income"))
+                {
+                    incomeMultiplyer = incomeMultiplyer * (int)bonusContainer.bonuses["income"];
+                }
+                int income = building.income * incomeMultiplyer;
+                text.text = income.ToString(); 
                 break;
             case "price":
                 text.text = building.upgradePrice.ToString();

@@ -28,6 +28,22 @@ public class Observer : MonoBehaviour
     {
         uIController = controller;
     }
+
+    private GameController gameController;
+
+    [Inject]
+    private void Construct(GameController controller)
+    {
+        gameController = controller;
+    }
+
+    private PermanentBonuses bonusContainer;
+
+    [Inject]
+    private void Construct(PermanentBonuses container)
+    {
+        bonusContainer = container;
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -36,6 +52,13 @@ public class Observer : MonoBehaviour
         building.farmUpgraded += UpdateTexts;
         hero.wallet.AmountChanged += UpdateTexts;
         building.generator.StateChanged += BuildingStateChanged;
+        uIController.shopButtonClicked += shopClicked;
+        uIController.shopPanel.GetComponent<ShopController>().closeButtonClicked += shopClosed;
+        uIController.shopPanel.GetComponent<ShopController>().upgradeSpeedButtonClicked += BuySpeedBonus;
+        uIController.shopPanel.GetComponent<ShopController>().upgradeIncomeButtonClicked += BuyIncomeBonus;
+        hero.wallet.upgradeSpeedBonusSpent += SpeedBonusBought;
+        hero.wallet.upgradeIncomeBonusSpent += IncomeBonusBought;
+
     }
 
     private void UpgradeClicked()
@@ -61,9 +84,39 @@ public class Observer : MonoBehaviour
     {
         hero.wallet.buildingStateChanged();
     }
-    // Update is called once per frame
-    void Update()
+
+    private void BuySpeedBonus()
     {
-        
+        hero.wallet.buySpeedBonusClicked();
     }
+    
+    private void BuyIncomeBonus()
+    {
+        hero.wallet.buyIncomeBonusClicked();
+    }
+
+    private void SpeedBonusBought()
+    {
+        bonusContainer.IncreaseSpeed(uIController.shopPanel.GetComponent<ShopController>().speedBonus);
+        uIController.shopPanel.GetComponent<ShopController>().CheckButtons();
+    }
+
+    private void IncomeBonusBought()
+    {
+        bonusContainer.IncreaseIncome(uIController.shopPanel.GetComponent<ShopController>().incomeBonus);
+        uIController.shopPanel.GetComponent<ShopController>().CheckButtons();
+    }
+
+
+    private void shopClicked()
+    {
+        gameController.PauseGame();
+    }
+
+    private void shopClosed()
+    {
+        gameController.UnpauseGame();
+    }
+
+
 }
