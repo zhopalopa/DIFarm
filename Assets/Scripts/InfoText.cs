@@ -8,33 +8,28 @@ public class InfoText : MonoBehaviour
     public Text text;
 
     private Hero hero;
+    private Farm building;
+    private PermanentBonuses bonusContainer;
 
     [Inject]
-    private void Construct(Hero farmer)
+    private void Construct(Hero farmer, Farm sourceBuilding, PermanentBonuses container)
     {
         hero = farmer;
-    }
-
-    private Farm building;
-
-    [Inject]
-    private void Construct(Farm sourceBuilding)
-    {
         building = sourceBuilding;
+        bonusContainer = container;
     }
+
+
+
+
     void Start()
     {
         text = GetComponent<Text>();
       
     }
 
-    private PermanentBonuses bonusContainer;
+   
 
-    [Inject]
-    private void Construct(PermanentBonuses container)
-    {
-        bonusContainer = container;
-    }
 
     public void updateText()
     {

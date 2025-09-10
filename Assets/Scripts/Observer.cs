@@ -6,44 +6,23 @@ public class Observer : MonoBehaviour
 {
     public List<InfoText> texts;
     private Farm building;
-
-    [Inject]
-    private void Construct(Farm sourceBuilding)
-    {
-        building = sourceBuilding;
-    }
-
     private Hero hero;
-
-    [Inject]
-    private void Construct(Hero farmer)
-    {
-        hero = farmer;
-    }
-
     private UIController uIController;
-
-    [Inject]
-    private void Construct(UIController controller)
-    {
-        uIController = controller;
-    }
-
     private GameController gameController;
-
-    [Inject]
-    private void Construct(GameController controller)
-    {
-        gameController = controller;
-    }
-
     private PermanentBonuses bonusContainer;
 
     [Inject]
-    private void Construct(PermanentBonuses container)
+    private void Construct(Farm sourceBuilding, Hero farmer, UIController controller, GameController gController, PermanentBonuses container)
     {
+        building = sourceBuilding;
+        hero = farmer;
+        uIController = controller;
+        gameController = gController;
         bonusContainer = container;
     }
+
+    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

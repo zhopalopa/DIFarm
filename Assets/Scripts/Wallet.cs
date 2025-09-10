@@ -11,26 +11,19 @@ public class Wallet : MonoBehaviour
     public event Action upgradeSpeedBonusSpent;
     public event Action upgradeIncomeBonusSpent;
     public UIController uIController;
-
-    [Inject]
-    private void Construct(Farm sourceBuilding)
-    {
-        building = sourceBuilding;
-    }
-
-    [Inject]
-    private void Construct(UIController controller)
-    {
-        uIController = controller;
-    }
-
     private PermanentBonuses bonusContainer;
 
+
     [Inject]
-    private void Construct(PermanentBonuses container)
+    private void Construct(Farm sourceBuilding, UIController controller, PermanentBonuses container)
     {
+        building = sourceBuilding;
+        uIController = controller;
         bonusContainer = container;
+
     }
+
+    
     public void buildingStateChanged()
     {
         int incomeMultiplyer = 1;
