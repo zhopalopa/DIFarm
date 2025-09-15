@@ -5,9 +5,13 @@ public class UIController : MonoBehaviour
     public event Action upradeButtonClicked;
     public event Action shopButtonClicked;
 
-    public GameObject shopPanel;
-   
+    [SerializeField] private GameObject shopPanel;
 
+
+    public GameObject GetShopPanel()
+    {
+        return shopPanel;
+    }
     public void UpgradeButtonClicked()
     {
        

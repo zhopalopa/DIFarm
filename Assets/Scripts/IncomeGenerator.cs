@@ -23,9 +23,9 @@ public class IncomeGenerator : MonoBehaviour
     public void generateIncome()
     {
         float speedMultipyer = 1f;
-        if (bonusContainer.bonuses.ContainsKey("speed"))
+        if (bonusContainer.GetBonuses().ContainsKey("speed"))
         {
-            speedMultipyer = speedMultipyer / bonusContainer.bonuses["speed"];
+            speedMultipyer = speedMultipyer / bonusContainer.GetBonuses()["speed"];
         }
         StartCoroutine(generateWithDelay(1f * speedMultipyer));
     }

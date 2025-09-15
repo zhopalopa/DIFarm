@@ -4,8 +4,8 @@ using Zenject;
 
 public class InfoText : MonoBehaviour
 {
-    public string type;
-    public Text text;
+    [SerializeField] private string type;
+    [SerializeField] private Text text;
 
     private Hero hero;
     private Farm building;
@@ -36,19 +36,19 @@ public class InfoText : MonoBehaviour
         switch (type)
         {
             case "amount":
-                text.text = hero.wallet.amount.ToString();
+                text.text = hero.getWallet().GetAmount().ToString();
                 break;
             case "income":
                 int incomeMultiplyer = 1;
-                if (bonusContainer.bonuses.ContainsKey("income"))
+                if (bonusContainer.GetBonuses().ContainsKey("income"))
                 {
-                    incomeMultiplyer = incomeMultiplyer * (int)bonusContainer.bonuses["income"];
+                    incomeMultiplyer = incomeMultiplyer * (int)bonusContainer.GetBonuses()["income"];
                 }
-                int income = building.income * incomeMultiplyer;
+                int income = building.GetIncome() * incomeMultiplyer;
                 text.text = income.ToString(); 
                 break;
             case "price":
-                text.text = building.upgradePrice.ToString();
+                text.text = building.GetUpgradePrice().ToString();
                 break;
             default:
                 break;

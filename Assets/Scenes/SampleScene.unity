@@ -264,10 +264,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ad8bfce6ff121a46bab51151c7b4996, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  upgradeSpeedPrice: 15
-  upgradeIncomePrice: 10
-  speedBonus: 2
-  incomeBonus: 2
   incomeButton: {fileID: 1129448482}
   speedButton: {fileID: 631608882}
 --- !u!114 &224668961
@@ -2250,7 +2246,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1937471918}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9b6292661c5b1345bc8a8e808289ea0, type: 3}
   m_Name: 
@@ -3039,7 +3035,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4eb7609de6ff7d84ea16d7c171dc59e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  amount: 0
   uIController: {fileID: 0}
 --- !u!212 &2448282317831320194
 SpriteRenderer:

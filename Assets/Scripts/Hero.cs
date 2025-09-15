@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class Hero : MonoBehaviour
 {
-    public Wallet wallet;
+    [SerializeField] private Wallet wallet;
 
+    public Wallet getWallet()
+    {
+        return wallet;
+    }
 }

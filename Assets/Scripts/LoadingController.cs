@@ -3,7 +3,6 @@ using System.Collections;
 using UnityEngine.SceneManagement;
 public class LoadingController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         StartCoroutine(waitForLoading(1f));
@@ -19,9 +18,5 @@ public class LoadingController : MonoBehaviour
     {
         SceneManager.LoadScene("SampleScene");
     }
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
 }

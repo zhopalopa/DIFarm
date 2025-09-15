@@ -4,13 +4,13 @@ using Zenject;
 
 public class Wallet : MonoBehaviour
 {
-    public int amount = 0;
+    private int amount = 0;
     private Farm building;
     public event Action AmountChanged;
     public event Action upgradeSpent;
     public event Action upgradeSpeedBonusSpent;
     public event Action upgradeIncomeBonusSpent;
-    public UIController uIController;
+    [SerializeField] private UIController uIController;
     private PermanentBonuses bonusContainer;
 
 
@@ -23,23 +23,28 @@ public class Wallet : MonoBehaviour
 
     }
 
+    public int GetAmount()
+    {
+        return amount;
+    }
     
     public void buildingStateChanged()
     {
         int incomeMultiplyer = 1;
-        if (bonusContainer.bonuses.ContainsKey("income"))
+        if (bonusContainer.GetBonuses().ContainsKey("income"))
         {
-            incomeMultiplyer = incomeMultiplyer * (int)bonusContainer.bonuses["income"];
+            incomeMultiplyer = incomeMultiplyer * (int)bonusContainer.GetBonuses()["income"];
         }
-        amount += building.income * incomeMultiplyer;
+        amount += building.GetIncome() * incomeMultiplyer;
         AmountChanged.Invoke();
     }
 
     public void upgradeClicked()
     {
-        if(amount >= building.upgradePrice)
+        print(amount);
+        if(amount >= building.GetUpgradePrice())
         {
-            amount -= building.upgradePrice;
+            amount -= building.GetUpgradePrice();
             AmountChanged.Invoke();
             upgradeSpent.Invoke();
         }
@@ -48,9 +53,9 @@ public class Wallet : MonoBehaviour
 
     public void buySpeedBonusClicked()
     {
-        if (amount >= uIController.shopPanel.GetComponent<ShopController>().upgradeSpeedPrice)
+        if (amount >= uIController.GetShopPanel().GetComponent<ShopController>().GetUpgradeSpeedPrice())
         {
-            amount -= uIController.shopPanel.GetComponent<ShopController>().upgradeSpeedPrice;
+            amount -= uIController.GetShopPanel().GetComponent<ShopController>().GetUpgradeSpeedPrice();
             AmountChanged.Invoke();
             upgradeSpeedBonusSpent.Invoke();
         }
@@ -59,9 +64,9 @@ public class Wallet : MonoBehaviour
 
     public void buyIncomeBonusClicked()
     {
-        if (amount >= uIController.shopPanel.GetComponent<ShopController>().upgradeIncomePrice)
+        if (amount >= uIController.GetShopPanel().GetComponent<ShopController>().GetUpgradeIncomePrice())
         {
-            amount -= uIController.shopPanel.GetComponent<ShopController>().upgradeIncomePrice;
+            amount -= uIController.GetShopPanel().GetComponent<ShopController>().GetUpgradeIncomePrice();
             AmountChanged.Invoke();
             upgradeIncomeBonusSpent.Invoke();
         }

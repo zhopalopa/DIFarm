@@ -4,8 +4,12 @@ using UnityEngine.Rendering;
 
 public class PermanentBonuses : MonoBehaviour
 {
-    public Dictionary<string, float> bonuses = new Dictionary<string, float>();
+    private Dictionary<string, float> bonuses = new Dictionary<string, float>();
 
+    public Dictionary<string, float> GetBonuses()
+    {
+        return bonuses;
+    }
     public void IncreaseSpeed(float speed)
     {
         if (!bonuses.ContainsKey("speed"))

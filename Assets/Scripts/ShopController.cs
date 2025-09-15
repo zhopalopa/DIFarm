@@ -5,17 +5,17 @@ using Zenject;
 
 public class ShopController : MonoBehaviour
 {
-    public int upgradeSpeedPrice = 15;
-    public int upgradeIncomePrice = 10;
-    public float speedBonus = 2;
-    public int incomeBonus = 2;
+    private int upgradeSpeedPrice = 15;
+    private int upgradeIncomePrice = 10;
+    private float speedBonus = 2;
+    private int incomeBonus = 2;
 
     public event Action upgradeSpeedButtonClicked;
     public event Action upgradeIncomeButtonClicked;
     public event Action closeButtonClicked;
 
-    public Button incomeButton;
-    public Button speedButton;
+    [SerializeField] private Button incomeButton;
+    [SerializeField] private Button speedButton;
 
     private PermanentBonuses bonusContainer;
 
@@ -25,6 +25,23 @@ public class ShopController : MonoBehaviour
         bonusContainer = container;
     }
 
+    public int GetIncomeBonus()
+    {
+        return incomeBonus;
+    }
+    public float GetSpeedBonus()
+    {
+        return speedBonus;
+    }
+    public int GetUpgradeSpeedPrice()
+    {
+        return upgradeSpeedPrice;
+    }
+
+    public int GetUpgradeIncomePrice()
+    {
+        return upgradeIncomePrice;
+    }
     private void Start()
     {
         CheckButtons();
@@ -32,11 +49,11 @@ public class ShopController : MonoBehaviour
 
     public void CheckButtons()
     {
-        if (bonusContainer.bonuses.ContainsKey("speed"))
+        if (bonusContainer.GetBonuses().ContainsKey("speed"))
         {
             speedButton.interactable = false;
         }
-        if (bonusContainer.bonuses.ContainsKey("income"))
+        if (bonusContainer.GetBonuses().ContainsKey("income"))
         {
             incomeButton.interactable = false;
         }

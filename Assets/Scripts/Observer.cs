@@ -4,7 +4,7 @@ using Zenject;
 
 public class Observer : MonoBehaviour
 {
-    public List<InfoText> texts;
+    [SerializeField] private List<InfoText> texts;
     private Farm building;
     private Hero hero;
     private UIController uIController;
@@ -23,26 +23,25 @@ public class Observer : MonoBehaviour
 
     
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         uIController.upradeButtonClicked += UpgradeClicked;
-        hero.wallet.upgradeSpent += UpgradeSpent;
+        hero.getWallet().upgradeSpent += UpgradeSpent;
         building.farmUpgraded += UpdateTexts;
-        hero.wallet.AmountChanged += UpdateTexts;
-        building.generator.StateChanged += BuildingStateChanged;
+        hero.getWallet().AmountChanged += UpdateTexts;
+        building.GetGenerator().StateChanged += BuildingStateChanged;
         uIController.shopButtonClicked += shopClicked;
-        uIController.shopPanel.GetComponent<ShopController>().closeButtonClicked += shopClosed;
-        uIController.shopPanel.GetComponent<ShopController>().upgradeSpeedButtonClicked += BuySpeedBonus;
-        uIController.shopPanel.GetComponent<ShopController>().upgradeIncomeButtonClicked += BuyIncomeBonus;
-        hero.wallet.upgradeSpeedBonusSpent += SpeedBonusBought;
-        hero.wallet.upgradeIncomeBonusSpent += IncomeBonusBought;
+        uIController.GetShopPanel().GetComponent<ShopController>().closeButtonClicked += shopClosed;
+        uIController.GetShopPanel().GetComponent<ShopController>().upgradeSpeedButtonClicked += BuySpeedBonus;
+        uIController.GetShopPanel().GetComponent<ShopController>().upgradeIncomeButtonClicked += BuyIncomeBonus;
+        hero.getWallet().upgradeSpeedBonusSpent += SpeedBonusBought;
+        hero.getWallet().upgradeIncomeBonusSpent += IncomeBonusBought;
 
     }
 
     private void UpgradeClicked()
     {
-        hero.wallet.upgradeClicked();
+        hero.getWallet().upgradeClicked();
 
     }
 
@@ -55,35 +54,36 @@ public class Observer : MonoBehaviour
     {
         foreach(InfoText text in texts)
         {
+            print("updated");
             text.updateText();
         }
     }
 
     private void BuildingStateChanged()
     {
-        hero.wallet.buildingStateChanged();
+        hero.getWallet().buildingStateChanged();
     }
 
     private void BuySpeedBonus()
     {
-        hero.wallet.buySpeedBonusClicked();
+        hero.getWallet().buySpeedBonusClicked();
     }
     
     private void BuyIncomeBonus()
     {
-        hero.wallet.buyIncomeBonusClicked();
+        hero.getWallet().buyIncomeBonusClicked();
     }
 
     private void SpeedBonusBought()
     {
-        bonusContainer.IncreaseSpeed(uIController.shopPanel.GetComponent<ShopController>().speedBonus);
-        uIController.shopPanel.GetComponent<ShopController>().CheckButtons();
+        bonusContainer.IncreaseSpeed(uIController.GetShopPanel().GetComponent<ShopController>().GetSpeedBonus());
+        uIController.GetShopPanel().GetComponent<ShopController>().CheckButtons();
     }
 
     private void IncomeBonusBought()
     {
-        bonusContainer.IncreaseIncome(uIController.shopPanel.GetComponent<ShopController>().incomeBonus);
-        uIController.shopPanel.GetComponent<ShopController>().CheckButtons();
+        bonusContainer.IncreaseIncome(uIController.GetShopPanel().GetComponent<ShopController>().GetIncomeBonus());
+        uIController.GetShopPanel().GetComponent<ShopController>().CheckButtons();
     }
 
 

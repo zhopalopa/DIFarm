@@ -2,10 +2,10 @@ using UnityEngine;
 using System;
 public class Farm : MonoBehaviour
 {
-    public int level = 1;
-    public int income = 2;
-    public int upgradePrice = 5;
-    public IncomeGenerator generator;
+    private int level = 1;
+    private int income = 2;
+    private int upgradePrice = 5;
+    private IncomeGenerator generator;
     public event Action farmUpgraded;
    
     void Start()
@@ -14,6 +14,19 @@ public class Farm : MonoBehaviour
         generator = GetComponent<IncomeGenerator>();
     }
 
+    public int GetUpgradePrice()
+    {
+        return upgradePrice;
+    }
+    public int GetIncome()
+    {
+        return income;
+    }
+
+    public IncomeGenerator GetGenerator()
+    {
+        return generator;
+    }
     public void upgrade()
     {
         level++;
@@ -23,9 +36,5 @@ public class Farm : MonoBehaviour
     }
 
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
 }
